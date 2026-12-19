@@ -65,4 +65,3 @@ templates/skill/SKILL.md            # starting point for a new skill
 - Write skills about **my own way of working** (checklists, processes, lessons learned), not general knowledge the model already has.
 - No company names, internal systems, repositories, URLs, tickets or colleagues' names. Work-specific skills live in the work's own repositories.
 - Start a skill from a task I have actually repeated, not from a category I might need.
-# pc-jojo
