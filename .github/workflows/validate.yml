@@ -1,0 +1,39 @@
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test the validation script
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Validate marketplace (pull request)
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/validate.py --base origin/${{ github.base_ref }}
+
+      - name: Validate marketplace (push)
+        if: github.event_name == 'push'
+        run: python3 scripts/validate.py
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: claude plugin validate
+        run: claude plugin validate .
