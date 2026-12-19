@@ -33,6 +33,10 @@ def skill_name(skill_md: Path) -> Optional[str]:
     return None
 
 
+def semver_key(version: str) -> tuple:
+    return tuple(int(part) for part in version.split("."))
+
+
 def git(root: Path, *args: str) -> subprocess.CompletedProcess:
     return subprocess.run(
         ["git", "-C", str(root), *args], capture_output=True, text=True
@@ -59,6 +63,10 @@ def check_plugin(root: Path, name: str, errors: list) -> Optional[str]:
     if len(skills) != 1:
         errors.append(f"plugins/{name} must hold exactly one skill, found {len(skills)}")
     for skill in skills:
+        if skill.name != name:
+            errors.append(
+                f"plugins/{name}/skills/{skill.name} does not match plugin name {name!r}"
+            )
         found = skill_name(skill / "SKILL.md")
         if found != skill.name:
             errors.append(
@@ -91,9 +99,15 @@ def check_bumps(root: Path, base: str, versions: dict, errors: list) -> None:
             old_version = json.loads(old.stdout).get("version")
         except json.JSONDecodeError:
             continue
-        if old_version == versions[name]:
+        new_version = versions[name]
+        if old_version == new_version:
             errors.append(
-                f"{name} changed since {base} but version {versions[name]} was not bumped"
+                f"{name} changed since {base} but version {new_version} was not bumped"
+            )
+        elif isinstance(old_version, str) and SEMVER.match(old_version) \
+                and semver_key(new_version) < semver_key(old_version):
+            errors.append(
+                f"{name} version {new_version} is not higher than {old_version} at {base}"
             )
 
 

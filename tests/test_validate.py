@@ -123,6 +123,29 @@ class ValidateRepoTest(unittest.TestCase):
         write(root / "plugins/a/skills/extra/SKILL.md", "---\nname: extra\n---\n")
         self.assertError(validate_repo(root), "plugins/a must hold exactly one skill")
 
+    def test_skill_folder_differs_from_plugin(self):
+        root = make_repo(self.tmp, {"a": "0.1.0"})
+        shutil.rmtree(root / "plugins/a/skills/a")
+        write(root / "plugins/a/skills/other/SKILL.md", "---\nname: other\n---\n")
+        self.assertError(
+            validate_repo(root),
+            "plugins/a/skills/other does not match plugin name 'a'",
+        )
+
+    def test_changed_plugin_with_lower_version(self):
+        root = make_repo(self.tmp, {"a": "0.2.0"})
+        with open(root / "CHANGELOG.md", "a", encoding="utf-8") as f:
+            f.write("- `a` 0.1.0 (2026-12-18): Older.\n")
+        git(root, "init", "-q")
+        first = commit_all(root, "first")
+        write(root / "plugins/a/skills/a/SKILL.md", "---\nname: a\n---\n\nChanged.\n")
+        write_plugin_version(root, "a", "0.1.0")
+        commit_all(root, "downgrade")
+        self.assertError(
+            validate_repo(root, base=first),
+            f"a version 0.1.0 is not higher than 0.2.0 at {first}",
+        )
+
     def test_bad_version(self):
         root = make_repo(self.tmp, {"a": "1.0"})
         self.assertError(validate_repo(root), "a version '1.0' is not semver")
