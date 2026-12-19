@@ -1,11 +1,11 @@
 ---
 name: pc-powerup
-description: '"Power-up" learning notes. Use when Pei-Yi says "pc-powerup", "powerup", or asks to note what they learned in this session. Drafts transferable notes for the questions they pick, shows them for approval, then files them by topic in ~/learning-notes/.'
+description: '"Power-up" learning notes. Use when the user says "pc-powerup", "powerup", or asks to note what they learned in this session. Drafts transferable notes for the questions they pick, shows them for approval, then files them by topic in a learning-notes folder (default ~/learning-notes/).'
 ---
 
 # pc-powerup: add learning notes from this session 🍄
 
-Notes live in `~/learning-notes/`:
+Notes live in the notes folder: the folder the user's or the project's `CLAUDE.md` names for learning notes, or `~/learning-notes/` when none does. If the folder or its `README.md` does not exist yet, create them in step 5. The folder holds:
 - `README.md`: index of topics, with one line per entry (`- <title> · YYYY-MM-DD`).
 - `topics/<topic>.md`: one file per topic (e.g. `clean-code.md`, `logging.md`, `web-and-apis.md`, `symfony.md`).
 
