@@ -9,6 +9,6 @@ Pei-Yi's agent skills, as a [Claude Code](https://code.claude.com) plugin market
 /plugin install pc-powerup@pc-jojo
 ```
 
-## Add a skill
+## Contribute
 
-Copy `templates/skill/SKILL.md` to `plugins/<plugin>/skills/<name>/SKILL.md`, then bump `version` in that plugin's `plugin.json`. A new plugin also needs an entry in `.claude-plugin/marketplace.json`.
+See [CONTRIBUTING.md](CONTRIBUTING.md). To offer the plugins to a whole team, see [docs/team-setup.md](docs/team-setup.md).
