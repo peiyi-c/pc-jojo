@@ -1,6 +1,6 @@
 # pc-jojo：自用＋團隊共用的架構設計
 
-日期：2026-12-19 · 狀態：待確認
+日期：2026-12-19 · 狀態：已確認
 
 ## 目的
 
@@ -91,7 +91,7 @@ README.md                         # 維持短：介紹、安裝、連到上面�
 - CI 裡安裝 Claude Code CLI 的方式；若 `claude plugin validate` 在 CI 需要登入，改用腳本檢查 JSON 格式、`name` 與資料夾一致、`marketplace.json` 與 `plugins/` 一致。
 - PR template 與 CONTRIBUTING.md 的確切文字。
 
-## 我（Claude）做的決定，請確認
+## 我（Claude）做的決定（已確認）
 
 - 授權用 **MIT**：public 又收貢獻，沒有授權的話別人在法律上不能使用或修改。
 - 一個 plugin 只放一個 skill（不打包）。
