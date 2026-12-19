@@ -1,0 +1,8 @@
+{
+  "name": "pc-powerup",
+  "version": "0.1.0",
+  "description": "\"Power-up\" learning notes: turn what you learned in a session into transferable notes, filed by topic in ~/learning-notes/.",
+  "author": {
+    "name": "peiyi-c"
+  }
+}

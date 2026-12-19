@@ -6,7 +6,7 @@ Pei-Yi's agent skills, as a [Claude Code](https://code.claude.com) plugin market
 
 ```
 /plugin marketplace add peiyi-c/pc-jojo
-/plugin install learning@pc-jojo
+/plugin install pc-powerup@pc-jojo
 ```
 
 ## Add a skill

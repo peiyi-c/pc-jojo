@@ -8,9 +8,9 @@
   },
   "plugins": [
     {
-      "name": "learning",
-      "source": "./plugins/learning",
-      "description": "Learning workflow: turn what you learned in a session into reusable notes (pc-powerup)."
+      "name": "pc-powerup",
+      "source": "./plugins/pc-powerup",
+      "description": "\"Power-up\" learning notes: turn what you learned in a session into transferable notes."
     }
   ]
 }
