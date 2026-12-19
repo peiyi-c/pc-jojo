@@ -26,7 +26,14 @@ jobs:
 
       - name: Validate marketplace (push)
         if: github.event_name == 'push'
-        run: python3 scripts/validate.py
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            python3 scripts/validate.py
+          else
+            python3 scripts/validate.py --base "$BEFORE"
+          fi
 
       - uses: actions/setup-node@v4
         with:
