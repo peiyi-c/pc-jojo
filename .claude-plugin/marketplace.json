@@ -1,0 +1,16 @@
+{
+  "name": "pc-jojo",
+  "owner": {
+    "name": "peiyi-c"
+  },
+  "metadata": {
+    "description": "Pei-Yi's personal agent skills, packaged as Claude Code plugins."
+  },
+  "plugins": [
+    {
+      "name": "learning",
+      "source": "./plugins/learning",
+      "description": "Learning workflow: turn what you learned in a session into reusable notes (pc-powerup)."
+    }
+  ]
+}
